@@ -161,6 +161,8 @@ def test_warehouse_inventory() -> None:
         date(2026, 10, 14),
         date(2026, 10, 20),
     )
+    # The live file writes the dates this way.
+    assert (rows[1].sale_start_date, rows[1].sale_end_date) == (date(2026, 11, 25), date(2026, 11, 29))
     assert [row.discontinued for row in rows] == [False, False, True]
 
 

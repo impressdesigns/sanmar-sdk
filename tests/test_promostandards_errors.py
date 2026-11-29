@@ -56,6 +56,22 @@ def test_every_code_in_the_guide_has_its_exception(code: int, error: type[Servic
     assert raised.value.code == code
 
 
+def test_data_not_found_under_an_unlisted_code_is_not_found() -> None:
+    """A code the guide does not list is read by its words: "Data not found" is a NotFoundError."""
+    sanmar, transport = replay_client()
+    transport.queue(
+        envelope(
+            f"""<ns2:GetProductResponse {NAMESPACES}>
+              {service_message(10, "999: Data not found")}
+            </ns2:GetProductResponse>""",
+        ),
+    )
+
+    with pytest.raises(NotFoundError, match="10: 999: Data not found") as raised:
+        sanmar.promostandards.product_data.get("NOPE")
+    assert raised.value.code == 10  # noqa: PLR2004
+
+
 def test_no_results_is_empty_for_lists() -> None:
     """Code 160 means an empty list, not an error, from a list method."""
     sanmar, transport = replay_client()

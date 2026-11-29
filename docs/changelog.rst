@@ -1,6 +1,8 @@
 Changelog
 =========
 
+- :bug:`-` Read the ``MM-DD-YY`` sale dates SanMar's live ``sanmar_dip.txt`` writes, which failed the file at its first row on sale.
+- :bug:`-` Take Order Status's ``999: Data not found`` (code 10) for a purchase order SanMar has not entered as nothing found: an empty list from a list method, and :class:`~sanmar_sdk.NotFoundError` elsewhere.
 - :release:`1.0.0 <30th September 2026>`
 - :feature:`-` Read SanMar's SFTP files, and place orders through them, with ``sanmar_sdk.ftp.SanMarFTP``. Files stream row by row into typed records.
 - :feature:`-` Add SanMar's PromoStandards services under ``SanMar.promostandards``: Product Data 2.0.0, Media Content 1.1.0, Inventory 2.0.0, Pricing and Configuration 1.0.0, Order Status 2.0.0, Order Shipment Notification 1.0.0, Invoice 1.0.0 and Purchase Order 1.0.0.

@@ -78,12 +78,23 @@ class ServiceMessage(Record):
         """Whether the message reports a failure."""
         return self.severity.casefold() == "error"
 
+    @property
+    def nothing_found(self) -> bool:
+        """Whether the message says the query matched nothing.
+
+        Code 160 is the guide's. Order Status also answers a purchase order SanMar has not
+        entered with code 10 and the description ``999: Data not found``, which is in no table
+        of the guide, so a code the guide does not list is read by its words.
+        """
+        return self.code == NO_RESULTS or (self.code not in _ERRORS and "data not found" in self.description.casefold())
+
     def error(self) -> ServiceError:
         """Build the SDK exception for this message."""
         description = self.description or "SanMar reported an error without a description."
         if self.code == REFERENCE_NOT_FOUND:
             description += _REFERENCE_NOTE
-        return _ERRORS.get(self.code, ServiceError)(description, code=self.code)
+        fallback = NotFoundError if self.nothing_found else ServiceError
+        return _ERRORS.get(self.code, fallback)(description, code=self.code)
 
 
 def pluck(key: str) -> BeforeValidator:
@@ -112,13 +123,13 @@ def messages(result: Mapping[str, Any]) -> list[ServiceMessage]:
 def check(result: Mapping[str, Any], *, allow_empty: bool = False) -> bool:
     """Raise the SDK exception for an error SanMar reported, and log everything else.
 
-    Returns ``True`` when SanMar reported that nothing matched (code 160) and
-    ``allow_empty`` is set, so a list method can return an empty list; otherwise that is
-    a :class:`~sanmar_sdk.NotFoundError` like any other.
+    Returns ``True`` when SanMar reported that nothing matched (code 160, or "Data not found"
+    under a code the guide does not list) and ``allow_empty`` is set, so a list method can
+    return an empty list; otherwise that is a :class:`~sanmar_sdk.NotFoundError` like any other.
     """
     empty = False
     for message in messages(result):
-        if message.code == NO_RESULTS and allow_empty:
+        if message.nothing_found and allow_empty:
             empty = True
         elif message.is_error:
             raise message.error()
