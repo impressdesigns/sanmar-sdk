@@ -67,6 +67,10 @@ PromoStandards services report errors with a code, which
    * - 115, 120, 125, 155, 300, 302, 303
      - Missing or invalid field, unsupported request, bad date or range
      - :class:`~sanmar_sdk.RequestError`
+   * - Any other code whose message says "Data not found"
+     - Nothing matched. Order Status answers a purchase order SanMar has not entered with
+       code 10, ``999: Data not found``
+     - An empty list, or :class:`~sanmar_sdk.NotFoundError` for a single lookup
    * - 999, and any other
      - General error
      - :class:`~sanmar_sdk.ServiceError`

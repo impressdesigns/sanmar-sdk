@@ -108,6 +108,20 @@ def test_unknown_status_is_kept_as_text() -> None:
     assert sent(transport)[1]["queryType"] == "soSearch"
 
 
+def test_a_purchase_order_sanmar_has_not_entered_has_no_status() -> None:
+    """SanMar answers an unknown PO with code 10, "999: Data not found", which is nothing found."""
+    sanmar, transport = replay_client()
+    transport.queue(
+        envelope(
+            f"""<ns2:GetOrderStatusResponse {STATUS}>
+              {service_message(10, "999: Data not found")}
+            </ns2:GetOrderStatusResponse>""",
+        ),
+    )
+
+    assert sanmar.promostandards.order_status.by_purchase_order("PO-NOT-ENTERED") == []
+
+
 @pytest.mark.parametrize(("method", "query_type"), [("open_orders", "allOpen"), ("open_issues", "allOpenIssues")])
 def test_open_order_queries(method: str, query_type: str) -> None:
     """The open-order queries send no reference, and nothing found is an empty list."""
