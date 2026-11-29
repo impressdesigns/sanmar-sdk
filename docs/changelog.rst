@@ -1,6 +1,7 @@
 Changelog
 =========
 
+- :release:`1.0.1 <29th November 2026>`
 - :bug:`-` Read the ``MM-DD-YY`` sale dates SanMar's live ``sanmar_dip.txt`` writes, which failed the file at its first row on sale.
 - :bug:`-` Take Order Status's ``999: Data not found`` (code 10) for a purchase order SanMar has not entered as nothing found: an empty list from a list method, and :class:`~sanmar_sdk.NotFoundError` elsewhere.
 - :release:`1.0.0 <30th September 2026>`
