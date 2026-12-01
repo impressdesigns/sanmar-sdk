@@ -84,7 +84,7 @@ def test_order_lines_cannot_change_after_validation() -> None:
     """Lines passed as a list are kept as a tuple, so emptying them cannot bypass validation."""
     assert isinstance(ORDER.lines, tuple)
     with pytest.raises(AttributeError):
-        ORDER.lines.clear()  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+        ORDER.lines.clear()  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
 
 
 def test_order_is_shaped_as_sanmar_takes_it() -> None:
