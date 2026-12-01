@@ -58,7 +58,7 @@ def test_legacy_ssh_rsa_servers_are_supported(tmp_path: Path) -> None:
         with _connect(server, tmp_path) as ftp:
             channel = ftp.sftp.get_channel()
             assert channel is not None
-            assert channel.get_transport().host_key_type == "ssh-rsa"  # ty: ignore[unresolved-attribute]
+            assert channel.get_transport().host_key_type == "ssh-rsa"  # ty: ignore[missing-attribute]
     finally:
         server.close()
 
