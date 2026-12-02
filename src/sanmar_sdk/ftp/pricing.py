@@ -43,10 +43,10 @@ CUSTOMER_PRICE_COLUMNS = (
     "discontinued_code",
     "my_price",
 )
-"""``sanmar_dp.csv`` and ``sanmar_dpIncentive.csv``, per the FTP Integration Guide v23.6."""
+"""``sanmar_dp.csv`` and ``sanmar_dpIncentive.csv``, per the FTP Integration Guide v23.7."""
 
 PRICE_CHANGE_COLUMNS = ("unique_key", "my_price")
-"""``sanmar_dpc.csv``, per the FTP Integration Guide v23.6."""
+"""``sanmar_dpc.csv``, per the FTP Integration Guide v23.7."""
 
 
 class CustomerPrice(Record):

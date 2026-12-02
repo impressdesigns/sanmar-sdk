@@ -42,6 +42,10 @@ class ProductImages(Record):
     front_flat: str | None = Field(default=None, validation_alias="frontFlat")
     back_flat: str | None = Field(default=None, validation_alias="backFlat")
     spec_sheet: str | None = Field(default=None, validation_alias="specSheet")
+    image_3d: str | None = Field(default=None, validation_alias="Image3d")
+    """The 3D model, a ``.glb`` file. Not every product has one."""
+    video: str | None = Field(default=None, validation_alias="Video")
+    """The 3D video, an ``.mp4`` file. Not every product has one."""
 
 
 class ProductPrices(Record):

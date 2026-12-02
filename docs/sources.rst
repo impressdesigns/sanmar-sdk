@@ -37,7 +37,7 @@ servers actually do:
 - **Responses** follow the guides' sample responses, which SanMar captured from its own
   servers. The SDK parses each of them strictly.
 
-Web Services Integration Guide 24.6
+Web Services Integration Guide 24.7
 -----------------------------------
 
 .. list-table::
@@ -96,8 +96,21 @@ Web Services Integration Guide 24.6
      - Keeps both as SanMar sends them.
    * - The order shipment notification date sample has an unclosed tag.
      - Builds the request from the WSDL.
+   * - Media Content supports "Image or Document" only (page 45), while the request table
+       beside it lists ``Video`` and the sample answers one.
+     - Sends ``Video`` when asked to.
+   * - The Media Content class types are 1004, 1006, 1007, 1008 and 2001, while the sample
+       answers 505 (``Image 3D``) and 506 (``Video``) too.
+     - Names all seven, and reads any class id SanMar answers.
+   * - The Media Content sample's video links the ``.glb`` model, not an ``.mp4``.
+     - Keeps the link as SanMar sends it.
+   * - The 3D columns are ``Image3D`` and ``Video`` in the SanMarPI files, ``Image3d`` and
+       ``Video`` in the product information service, and ``IMAGE_3D_URL`` and ``VIDEO_URL``
+       in ``SanMar_SDL_N.csv`` and ``SanMar_EPDD.csv``.
+     - Reads each where it is, as ``image_3d_url`` and ``video_url`` on file records and
+       ``image_3d`` and ``video`` on the service's images.
 
-Purchase Order Integration Guide 24.5
+Purchase Order Integration Guide 24.6
 -------------------------------------
 
 .. list-table::
@@ -124,7 +137,7 @@ Purchase Order Integration Guide 24.5
    * - The Holding file's field table leaves out the size its example includes.
      - Reads the example's layout.
 
-FTP Integration Guide 23.6
+FTP Integration Guide 23.7
 --------------------------
 
 .. list-table::

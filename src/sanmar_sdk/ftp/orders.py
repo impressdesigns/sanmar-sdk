@@ -37,7 +37,7 @@ MAX_INVENTORY_KEY = 999_999
 """The order files allow six digits for an inventory key."""
 
 HOLDING_COLUMNS = ("ponum", "style", "color", "size", "qty", "whse_no", "availability")
-"""A Holding file, per the example in the Purchase Order Integration Guide v24.5.
+"""A Holding file, per the example in the Purchase Order Integration Guide v24.6.
 
 The guide's field table omits the size its example includes.
 """
@@ -73,7 +73,7 @@ SHIPMENT_STATUS_COLUMNS = (
     "invoice_attention",
     "lpn",
 )
-"""The daily shipment status file, per the FTP Integration Guide v23.6."""
+"""The daily shipment status file, per the FTP Integration Guide v23.7."""
 
 
 @dataclass(frozen=True, slots=True)

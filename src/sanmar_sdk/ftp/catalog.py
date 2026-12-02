@@ -69,7 +69,7 @@ SDL_COLUMNS = (
 )
 """``SanMar_SDL_N.csv``, as SanMar's server writes it.
 
-The FTP Integration Guide v23.6 spells a few of these differently (``COMPANION_STYLES``,
+The FTP Integration Guide v23.7 spells a few of these differently (``COMPANION_STYLES``,
 ``PRODUCT_MEASUREMENT``); the file's own header is followed here.
 """
 
@@ -168,7 +168,7 @@ PRODUCT_INFORMATION_COLUMNS = (
     "map_price",
 )
 """The SanMarPI bulk, delta, brand and category files, per the Web Services Integration
-Guide v24.6 and as SanMar's server writes them."""
+Guide v24.7 and as SanMar's server writes them."""
 
 
 class ProductRecord(Record):
@@ -248,6 +248,10 @@ class CatalogProduct(ProductRecord):
     """The Pantone (PMS) color. SanMar says it does not stand in for the product color."""
     gtin: str | None = None
     decoration_spec_sheet: str | None = None
+    image_3d_url: str | None = None
+    """The 3D model, a ``.glb`` file. Not every product has one."""
+    video_url: str | None = None
+    """The 3D video, an ``.mp4`` file. Not every product has one."""
 
 
 class ProductInformation(ProductRecord):
@@ -267,6 +271,10 @@ class ProductInformation(ProductRecord):
     back_model: str | None = None
     side_model: str | None = None
     three_q_model: str | None = None
+    image_3d_url: str | None = Field(default=None, validation_alias="image3d")
+    """The 3D model, a ``.glb`` file. Not every product has one."""
+    video_url: str | None = Field(default=None, validation_alias="video")
+    """The 3D video, an ``.mp4`` file. Not every product has one."""
 
 
 def read_catalog(source: Source, *, encoding: str = "utf-8-sig") -> Iterator[CatalogProduct]:

@@ -175,6 +175,21 @@ def test_header_row_decides_the_column_order() -> None:
     assert (row.warehouse, row.style, row.quantity, row.unique_key) == (Warehouse.DALLAS, "K500", 7, None)
 
 
+def test_3d_media_columns_are_read_where_each_file_has_them() -> None:
+    """The catalog files and the SanMarPI files name the 3D model and video differently."""
+    keys = "UNIQUE_KEY,STYLE#,SANMAR_MAINFRAME_COLOR,SIZE,INVENTORY_KEY,SIZE_INDEX"
+    values = "208284,K500,Black,L,20828,4,https://example.test/3d/K500.glb,https://example.test/videos/K500.mp4\n"
+    product = next(read_catalog(io.StringIO(f"{keys},IMAGE_3D_URL,VIDEO_URL\n{values}")))
+    information = next(
+        read_product_information(
+            io.StringIO(f"{keys.replace('SANMAR_MAINFRAME_COLOR', 'CATALOG_COLOR')},Image3D,Video\n{values}")
+        )
+    )
+    for record in (product, information):
+        assert record.image_3d_url == "https://example.test/3d/K500.glb"
+        assert record.video_url == "https://example.test/videos/K500.mp4"
+
+
 def test_file_without_a_header_is_read_by_the_known_layout() -> None:
     """Without a header, rows are read in the known column order, and must fit it exactly."""
     row = "20828|4|K500|Black|L|4|9|0.6094|12.98|12.98|10.98|36||||||208284|"

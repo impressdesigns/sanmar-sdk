@@ -1,6 +1,7 @@
 Changelog
 =========
 
+- :feature:`-` Read the 3D model and 3D video links SanMar added in October 2026: ``image_3d_url`` and ``video_url`` on the SFTP product records, ``image_3d`` and ``video`` on the product information service's images, and ``MediaType.VIDEO``, ``ClassType.IMAGE_3D`` and ``ClassType.VIDEO`` for Media Content.
 - :release:`1.0.1 <29th November 2026>`
 - :bug:`-` Read the ``MM-DD-YY`` sale dates SanMar's live ``sanmar_dip.txt`` writes, which failed the file at its first row on sale.
 - :bug:`-` Take Order Status's ``999: Data not found`` (code 10) for a purchase order SanMar has not entered as nothing found: an empty list from a list method, and :class:`~sanmar_sdk.NotFoundError` elsewhere.
