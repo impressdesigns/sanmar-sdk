@@ -284,8 +284,8 @@ REAL_FILES: list[tuple[str, Callable[..., Iterator[object]], tuple[str, ...], st
         for path in (
             "SanMarPDD/SanMarPI/SanMarPI-Bulk-{customer_number}.csv",
             "SanMarPDD/SanMarPI/SanMarPI-Delta-{customer_number}.csv",
-            "SanMarPDD/SanMarPI/Brand_A4_09-25-2026.csv",
-            "SanMarPDD/SanMarPI/Category_Accessories_09-25-2026.csv",
+            "SanMarPDD/SanMarPI/Brand_A4_11-28-2026.csv",
+            "SanMarPDD/SanMarPI/Category_Accessories_11-28-2026.csv",
         )
     ),
 ]

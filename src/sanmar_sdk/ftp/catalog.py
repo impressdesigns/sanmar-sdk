@@ -66,6 +66,8 @@ SDL_COLUMNS = (
     "pms_color",
     "gtin",
     "decoration_spec_sheet",
+    "image_3d_url",
+    "video_url",
 )
 """``SanMar_SDL_N.csv``, as SanMar's server writes it.
 
@@ -116,6 +118,8 @@ EPDD_COLUMNS = (
     "pms_color",
     "gtin",
     "decoration_spec_sheet",
+    "image_3d_url",
+    "video_url",
 )
 """``SanMar_EPDD.csv``, as SanMar's server writes it.
 
@@ -166,6 +170,8 @@ PRODUCT_INFORMATION_COLUMNS = (
     "keywords",
     "category",
     "map_price",
+    "image3d",
+    "video",
 )
 """The SanMarPI bulk, delta, brand and category files, per the Web Services Integration
 Guide v24.7 and as SanMar's server writes them."""
