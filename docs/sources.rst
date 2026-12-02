@@ -104,11 +104,8 @@ Web Services Integration Guide 24.7
      - Names all seven, and reads any class id SanMar answers.
    * - The Media Content sample's video links the ``.glb`` model, not an ``.mp4``.
      - Keeps the link as SanMar sends it.
-   * - The 3D columns are ``Image3D`` and ``Video`` in the SanMarPI files, ``Image3d`` and
-       ``Video`` in the product information service, and ``IMAGE_3D_URL`` and ``VIDEO_URL``
-       in ``SanMar_SDL_N.csv`` and ``SanMar_EPDD.csv``.
-     - Reads each where it is, as ``image_3d_url`` and ``video_url`` on file records and
-       ``image_3d`` and ``video`` on the service's images.
+   * - The product information sample's 3D model element is ``Image3d``.
+     - Reads ``Image3D``, as the WSDL defines.
 
 Purchase Order Integration Guide 24.6
 -------------------------------------

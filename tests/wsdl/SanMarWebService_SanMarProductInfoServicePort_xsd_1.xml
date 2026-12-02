@@ -98,6 +98,8 @@
       <xs:element minOccurs="0" name="backFlat" type="xs:string"></xs:element>
       <xs:element minOccurs="0" name="frontFlat" type="xs:string"></xs:element>
       <xs:element minOccurs="0" name="threeQModel" type="xs:string"></xs:element>
+      <xs:element minOccurs="0" name="Image3D" type="xs:string"></xs:element>
+      <xs:element minOccurs="0" name="Video" type="xs:string"></xs:element>
     </xs:sequence>
   </xs:complexType>
 

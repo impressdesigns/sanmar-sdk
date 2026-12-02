@@ -28,6 +28,8 @@ PC61 = envelope(
             <colorProductImage>https://cdnm.sanmar.com/imglib/PC61_front.jpg</colorProductImage>
             <productImage>https://cdnm.sanmar.com/catalog/images/PC61.jpg</productImage>
             <threeQModel>https://cdnm.sanmar.com/imglib/PC61_3q.jpg</threeQModel>
+            <Image3D>https://docs.companycasuals.com/productmedia/3d/PC61_White.glb</Image3D>
+            <Video>https://docs.companycasuals.com/productmedia/videos/PC61_White.mp4</Video>
           </productImageInfo>
           <productPriceInfo>
             <casePrice>1.76</casePrice><caseSalePrice>1.38</caseSalePrice><dozenPrice>2.76</dozenPrice>
@@ -99,6 +101,8 @@ def test_product_is_flattened_and_typed() -> None:
     )
     assert product.prices.sale_start_date == date(2015, 9, 14)
     assert product.images.three_quarter_model == "https://cdnm.sanmar.com/imglib/PC61_3q.jpg"
+    assert product.images.image_3d == "https://docs.companycasuals.com/productmedia/3d/PC61_White.glb"
+    assert product.images.video == "https://docs.companycasuals.com/productmedia/videos/PC61_White.mp4"
 
 
 def test_unknown_color_explains_catalog_colors() -> None:
