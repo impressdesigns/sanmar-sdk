@@ -21,25 +21,25 @@ class Guide:
 
 WEB_SERVICES_GUIDE = Guide(
     title="SanMar Web Services Integration Guide",
-    version="24.6",
-    updated="August 2026",
-    url="https://www.sanmar.com/medias/sys_master/pdf/h7a/ha0/33815499964446/SanMar-Web-Services-Integration-Guide-24.6/SanMar-Web-Services-Integration-Guide-24.6.pdf",
+    version="24.7",
+    updated="October 2026",
+    url="https://www.sanmar.com/medias/sys_master/pdf/h23/h18/35037508108318/SanMar-Web-Services-Integration-Guide-24.7/SanMar-Web-Services-Integration-Guide-24.7.pdf",
 )
 """Product, inventory, pricing, invoicing, order status, and packing slip services."""
 
 PURCHASE_ORDER_GUIDE = Guide(
     title="SanMar Purchase Order Integration Guide",
-    version="24.5",
-    updated="August 2026",
-    url="https://www.sanmar.com/medias/sys_master/root/h4b/ha7/33815499767838/SanMar-Purchase-Order-Integration-Guide-24.5/SanMar-Purchase-Order-Integration-Guide-24.5.pdf",
+    version="24.6",
+    updated="October 2026",
+    url="https://www.sanmar.com/medias/sys_master/root/h24/h43/35037507584030/SanMar-Purchase-Order-Integration-Guide-24.6/SanMar-Purchase-Order-Integration-Guide-24.6.pdf",
 )
 """Ordering through SanMar's own service, PromoStandards, or order files over SFTP."""
 
 FTP_GUIDE = Guide(
     title="SanMar FTP Integration Guide",
-    version="23.6",
-    updated="August 2026",
-    url="https://www.sanmar.com/medias/sys_master/root/h08/hae/33815499571230/SanMar-FTP-Integration-Guide-v23.6/SanMar-FTP-Integration-Guide-v23.6.pdf",
+    version="23.7",
+    updated="October 2026",
+    url="https://www.sanmar.com/medias/sys_master/root/h45/h36/35037507911710/SanMar-FTP-Integration-Guide-v23.7/SanMar-FTP-Integration-Guide-v23.7.pdf",
 )
 """The product, inventory, pricing, and order status files on SanMar's SFTP server."""
 

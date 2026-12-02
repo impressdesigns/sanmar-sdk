@@ -11,18 +11,18 @@ as :data:`sanmar_sdk.sources.GUIDES`:
      - Version
      - Updated
      - Covers
-   * - `SanMar Web Services Integration Guide <https://www.sanmar.com/medias/sys_master/pdf/h7a/ha0/33815499964446/SanMar-Web-Services-Integration-Guide-24.6/SanMar-Web-Services-Integration-Guide-24.6.pdf>`_
-     - 24.6
-     - August 2026
+   * - `SanMar Web Services Integration Guide <https://www.sanmar.com/medias/sys_master/pdf/h23/h18/35037508108318/SanMar-Web-Services-Integration-Guide-24.7/SanMar-Web-Services-Integration-Guide-24.7.pdf>`_
+     - 24.7
+     - October 2026
      - Product, inventory, pricing, invoice, order status, shipment and packing slip
        services, SanMar's own and PromoStandards
-   * - `SanMar Purchase Order Integration Guide <https://www.sanmar.com/medias/sys_master/root/h4b/ha7/33815499767838/SanMar-Purchase-Order-Integration-Guide-24.5/SanMar-Purchase-Order-Integration-Guide-24.5.pdf>`_
-     - 24.5
-     - August 2026
+   * - `SanMar Purchase Order Integration Guide <https://www.sanmar.com/medias/sys_master/root/h24/h43/35037507584030/SanMar-Purchase-Order-Integration-Guide-24.6/SanMar-Purchase-Order-Integration-Guide-24.6.pdf>`_
+     - 24.6
+     - October 2026
      - Ordering through SanMar's own service, PromoStandards, and SFTP order files
-   * - `SanMar FTP Integration Guide <https://www.sanmar.com/medias/sys_master/root/h08/hae/33815499571230/SanMar-FTP-Integration-Guide-v23.6/SanMar-FTP-Integration-Guide-v23.6.pdf>`_
-     - 23.6
-     - August 2026
+   * - `SanMar FTP Integration Guide <https://www.sanmar.com/medias/sys_master/root/h45/h36/35037507911710/SanMar-FTP-Integration-Guide-v23.7/SanMar-FTP-Integration-Guide-v23.7.pdf>`_
+     - 23.7
+     - October 2026
      - The SFTP server and its files
 
 Where the guides are wrong or disagree with themselves, the SDK follows what SanMar's
