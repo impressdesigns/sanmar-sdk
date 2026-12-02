@@ -11,18 +11,18 @@ as :data:`sanmar_sdk.sources.GUIDES`:
      - Version
      - Updated
      - Covers
-   * - `SanMar Web Services Integration Guide <https://www.sanmar.com/medias/sys_master/pdf/h7a/ha0/33815499964446/SanMar-Web-Services-Integration-Guide-24.6/SanMar-Web-Services-Integration-Guide-24.6.pdf>`_
-     - 24.6
-     - August 2026
+   * - `SanMar Web Services Integration Guide <https://www.sanmar.com/medias/sys_master/pdf/h23/h18/35037508108318/SanMar-Web-Services-Integration-Guide-24.7/SanMar-Web-Services-Integration-Guide-24.7.pdf>`_
+     - 24.7
+     - October 2026
      - Product, inventory, pricing, invoice, order status, shipment and packing slip
        services, SanMar's own and PromoStandards
-   * - `SanMar Purchase Order Integration Guide <https://www.sanmar.com/medias/sys_master/root/h4b/ha7/33815499767838/SanMar-Purchase-Order-Integration-Guide-24.5/SanMar-Purchase-Order-Integration-Guide-24.5.pdf>`_
-     - 24.5
-     - August 2026
+   * - `SanMar Purchase Order Integration Guide <https://www.sanmar.com/medias/sys_master/root/h24/h43/35037507584030/SanMar-Purchase-Order-Integration-Guide-24.6/SanMar-Purchase-Order-Integration-Guide-24.6.pdf>`_
+     - 24.6
+     - October 2026
      - Ordering through SanMar's own service, PromoStandards, and SFTP order files
-   * - `SanMar FTP Integration Guide <https://www.sanmar.com/medias/sys_master/root/h08/hae/33815499571230/SanMar-FTP-Integration-Guide-v23.6/SanMar-FTP-Integration-Guide-v23.6.pdf>`_
-     - 23.6
-     - August 2026
+   * - `SanMar FTP Integration Guide <https://www.sanmar.com/medias/sys_master/root/h45/h36/35037507911710/SanMar-FTP-Integration-Guide-v23.7/SanMar-FTP-Integration-Guide-v23.7.pdf>`_
+     - 23.7
+     - October 2026
      - The SFTP server and its files
 
 Where the guides are wrong or disagree with themselves, the SDK follows what SanMar's
@@ -37,7 +37,7 @@ servers actually do:
 - **Responses** follow the guides' sample responses, which SanMar captured from its own
   servers. The SDK parses each of them strictly.
 
-Web Services Integration Guide 24.6
+Web Services Integration Guide 24.7
 -----------------------------------
 
 .. list-table::
@@ -96,8 +96,18 @@ Web Services Integration Guide 24.6
      - Keeps both as SanMar sends them.
    * - The order shipment notification date sample has an unclosed tag.
      - Builds the request from the WSDL.
+   * - Media Content supports "Image or Document" only (page 45), while the request table
+       beside it lists ``Video`` and the sample answers one.
+     - Sends ``Video`` when asked to.
+   * - The Media Content class types are 1004, 1006, 1007, 1008 and 2001, while the sample
+       answers 505 (``Image 3D``) and 506 (``Video``) too.
+     - Names all seven, and reads any class id SanMar answers.
+   * - The Media Content sample's video links the ``.glb`` model, not an ``.mp4``.
+     - Keeps the link as SanMar sends it.
+   * - The product information sample's 3D model element is ``Image3d``.
+     - Reads ``Image3D``, as the WSDL defines.
 
-Purchase Order Integration Guide 24.5
+Purchase Order Integration Guide 24.6
 -------------------------------------
 
 .. list-table::
@@ -124,7 +134,7 @@ Purchase Order Integration Guide 24.5
    * - The Holding file's field table leaves out the size its example includes.
      - Reads the example's layout.
 
-FTP Integration Guide 23.6
+FTP Integration Guide 23.7
 --------------------------
 
 .. list-table::

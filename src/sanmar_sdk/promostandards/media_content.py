@@ -1,7 +1,7 @@
 """SanMar's PromoStandards Media Content service, version 1.1.0.
 
-Lists the images and documents for a style or one part of it. SanMar serves images and
-documents only, not audio or video, and does not implement ``getMediaDateModified``.
+Lists the images, documents and 3D media for a style or one part of it. SanMar serves no
+audio, and does not implement ``getMediaDateModified``.
 SanMar recommends asking for whole styles, which returns every color's images at once.
 """
 
@@ -26,11 +26,15 @@ class MediaType(StrEnum):
 
     IMAGE = "Image"
     DOCUMENT = "Document"
+    VIDEO = "Video"
+    """A product's 3D video. Its 3D model is an ``Image`` of class :attr:`ClassType.IMAGE_3D`."""
 
 
 class ClassType(IntEnum):
-    """The image classes SanMar's guide lists. PromoStandards defines more."""
+    """The media classes SanMar's guide lists. PromoStandards defines more."""
 
+    IMAGE_3D = 505
+    VIDEO = 506
     SWATCH = 1004
     PRIMARY = 1006
     FRONT = 1007
@@ -46,7 +50,7 @@ class MediaClass(Record):
 
 
 class MediaItem(Record):
-    """One image or document."""
+    """One image, document or video."""
 
     product_id: str = Field(validation_alias="productId")
     part_id: str | None = Field(default=None, validation_alias="partId")

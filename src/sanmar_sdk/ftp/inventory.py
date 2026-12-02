@@ -50,7 +50,7 @@ WAREHOUSE_INVENTORY_COLUMNS = (
 )
 """``sanmar_dip.txt``, as SanMar's server writes it.
 
-The FTP Integration Guide v23.6 lists two more columns, ``SALE_START_DATE`` and
+The FTP Integration Guide v23.7 lists two more columns, ``SALE_START_DATE`` and
 ``SALE_END_DATE``, that the file does not have; its sale dates are the ``_datetime`` ones.
 """
 

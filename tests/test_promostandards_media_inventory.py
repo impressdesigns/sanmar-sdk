@@ -96,6 +96,34 @@ def test_media_for_a_style() -> None:
     assert image.url.endswith("K420_Black_back_FS06.jpg")
 
 
+def test_media_3d_video_for_a_style() -> None:
+    """A style's 3D video is asked for as its own media type, and answers with its class."""
+    sanmar, transport = replay_client()
+    transport.queue(
+        envelope(
+            f"""<ns2:GetMediaContentResponse {MEDIA}>
+              <ns2:MediaContentArray>
+                <ns2:MediaContent>
+                  <productId>K420</productId><partId>92032</partId>
+                  <ns2:url>https://docs.companycasuals.com/productmedia/videos/108087_Black.mp4</ns2:url>
+                  <mediaType>Video</mediaType>
+                  <ns2:ClassTypeArray>
+                    <ns2:ClassType><ns2:classTypeId>506</ns2:classTypeId><ns2:classTypeName>Video</ns2:classTypeName></ns2:ClassType>
+                  </ns2:ClassTypeArray>
+                  <ns2:color>Black</ns2:color>
+                  <ns2:singlePart>true</ns2:singlePart>
+                </ns2:MediaContent>
+              </ns2:MediaContentArray>
+            </ns2:GetMediaContentResponse>""",
+        ),
+    )
+
+    [video] = sanmar.promostandards.media_content.get("K420", media_type=MediaType.VIDEO)
+
+    assert sent(transport)[1]["mediaType"] == "Video"
+    assert (video.media_type, [media_class.id for media_class in video.classes]) == ("Video", [ClassType.VIDEO])
+
+
 def test_media_documents_for_a_part() -> None:
     """Documents can be asked for one part at a time."""
     sanmar, transport = replay_client()
