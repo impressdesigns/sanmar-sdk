@@ -10,7 +10,7 @@ PromoStandards web services, and the data and order files on its SFTP server.
   place, including the PromoStandards fields SanMar requires and then ignores.
 - **Streams.** SFTP files are parsed row by row as they download, zip archives included.
 
-Documentation: https://impressdesigns.dev/sanmar-sdk/
+Documentation: https://impressdesigns.github.io/sanmar-sdk/
 
 ## Install
 
@@ -55,7 +55,7 @@ with SanMarFTP(123456, "ftp-password", host_key="ssh-rsa AAAA...") as ftp, ftp.c
 
 Colors in requests and orders are SanMar's **catalog** colors (`SANMAR_MAINFRAME_COLOR`),
 not the display names in `COLOR_NAME`. The SDK calls them `catalog_color` everywhere; see
-[Identifiers](https://impressdesigns.dev/sanmar-sdk/identifiers/).
+[Identifiers](https://impressdesigns.github.io/sanmar-sdk/identifiers/).
 
 ## Sources
 
@@ -69,7 +69,7 @@ Written against these revisions of SanMar's integration guides:
 
 Where the guides contradict themselves, the SDK follows SanMar's own WSDLs and file
 headers, recorded in `tests/`. The
-[Sources](https://impressdesigns.dev/sanmar-sdk/sources/) page lists each case.
+[Sources](https://impressdesigns.github.io/sanmar-sdk/sources/) page lists each case.
 
 ## Development
 

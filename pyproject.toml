@@ -18,7 +18,7 @@ dependencies = [
 
 [project.urls]
 repository = "https://github.com/impressdesigns/sanmar-sdk"
-documentation = "https://impressdesigns.dev/sanmar-sdk/"
+documentation = "https://impressdesigns.github.io/sanmar-sdk/"
 
 [build-system]
 requires = ["uv_build"]
