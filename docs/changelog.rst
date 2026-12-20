@@ -1,6 +1,8 @@
 Changelog
 =========
 
+- :support:`-` Build with ``flit_core``, the PyPA build backend, instead of ``uv_build``, so the sdist and wheel carry the ``LICENSE`` file
+
 - :release:`1.1.0 <2nd December 2026>`
 - :feature:`-` Read the 3D model and 3D video links SanMar added in October 2026: ``image_3d_url`` and ``video_url`` on the SFTP product records, ``image_3d`` and ``video`` on the product information service's images, and ``MediaType.VIDEO``, ``ClassType.IMAGE_3D`` and ``ClassType.VIDEO`` for Media Content.
 - :release:`1.0.1 <29th November 2026>`
