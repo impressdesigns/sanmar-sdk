@@ -71,16 +71,6 @@ Where the guides contradict themselves, the SDK follows SanMar's own WSDLs and f
 headers, recorded in `tests/`. The
 [Sources](https://impressdesigns.github.io/sanmar-sdk/sources/) page lists each case.
 
-## Development
+## Contributing
 
-```sh
-uv sync --all-groups
-uv run nox -s lints tests
-```
-
-The live suite calls SanMar's real services, read-only:
-
-```sh
-SANMAR_LIVE=1 SANMAR_CUSTOMER_NUMBER=... SANMAR_USERNAME=... SANMAR_PASSWORD=... \
-  uv run pytest tests/live
-```
+[CONTRIBUTING.md](CONTRIBUTING.md) covers setup, pull requests and releases; [AGENTS.md](AGENTS.md) holds the checks, invariants and layout.
