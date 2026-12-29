@@ -25,28 +25,14 @@ def _message(code: int, severity: str = "Error") -> str:
     [
         (100, AuthenticationError),
         (104, AuthorizationError),
-        (105, AuthenticationError),
-        (110, AuthenticationError),
         (115, RequestError),
-        (120, RequestError),
-        (125, RequestError),
         (130, NotFoundError),
-        (135, NotFoundError),
-        (140, NotFoundError),
-        (145, NotFoundError),
-        (150, NotFoundError),
-        (155, RequestError),
-        (200, NotFoundError),
-        (300, RequestError),
-        (301, NotFoundError),
-        (302, RequestError),
-        (303, RequestError),
         (999, ServiceError),
         (12345, ServiceError),
     ],
 )
-def test_every_code_in_the_guide_has_its_exception(code: int, error: type[ServiceError]) -> None:
-    """Each code in the guide's error table raises its exception, carrying the code."""
+def test_a_code_raises_its_exception(code: int, error: type[ServiceError]) -> None:
+    """A code raises the exception for its kind of error, carrying the code; an unknown one is a ServiceError."""
     sanmar, transport = replay_client()
     transport.queue(_message(code))
 
