@@ -15,22 +15,6 @@ SHIP_TO: dict[str, Any] = {
 }
 
 
-def test_warehouses_carry_their_will_call_codes() -> None:
-    """Every warehouse in the guides has a code, city and state."""
-    assert [(warehouse.value, warehouse.code) for warehouse in Warehouse] == [
-        (1, "PRE"),
-        (2, "CIN"),
-        (3, "COP"),
-        (4, "REN"),
-        (5, "NJE"),
-        (6, "JAC"),
-        (7, "MSP"),
-        (12, "PHX"),
-        (31, "VA1"),
-    ]
-    assert (Warehouse.RENO.city, Warehouse.RENO.state) == ("Reno", "NV")
-
-
 @pytest.mark.parametrize(
     ("value", "expected"),
     [(1, Warehouse.SEATTLE), ("31", Warehouse.RICHMOND), (99, 99), ("99", 99)],

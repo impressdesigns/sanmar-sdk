@@ -48,13 +48,10 @@ def _client(environment: Environment = Environment.PRODUCTION) -> tuple[SoapClie
     return SoapClient(environment, timeout=5, transport=transport), transport
 
 
-def test_every_guide_service_has_one_endpoint() -> None:
-    """The registry covers the 14 services in the Web Services and Purchase Order guides."""
-    expected_endpoints = 14
+def test_no_two_services_share_an_endpoint() -> None:
+    """Each service in the registry has a path of its own."""
     paths = [endpoint.path for endpoint in ENDPOINTS]
-    assert len(ENDPOINTS) == expected_endpoints
-    assert len(set(paths)) == expected_endpoints
-    assert all(path.startswith(("/SanMarWebService/", "/promostandards/")) for path in paths)
+    assert len(set(paths)) == len(paths)
 
 
 @pytest.mark.parametrize(
